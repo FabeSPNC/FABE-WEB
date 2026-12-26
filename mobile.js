@@ -11,11 +11,11 @@ function mHome(){const H=$('#mhome');if(!ME||!H)return;const hp=S.hp[ME.role],nf
  const sub={fabe:nf?`Còn ${nf} bài ${ME.role==='admin'?'chờ duyệt':'chưa đánh giá'}`:'Đã xem hết bài',chat:nc?`Còn ${nc} tình huống chưa chơi`:'Đã chơi hết',browser:'Tra cứu tin thật trên báo',guide:'Cách chơi, dấu hiệu lừa đảo'};
  H.innerHTML=`<div class="mclock"><b>${d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</b><span>${d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'})}</span></div>
  <div class="mhi">${av(ME.ini,ME.col,46)}<div><small>Xin chào</small><b>${esc(ME.name)}</b></div><button onclick="logout()">Đổi tài khoản</button></div>
- <div class="mscore"><div><small>Máu</small><b>${'<i>❤</i>'.repeat(hp)}${'<i class="off">❤</i>'.repeat(MAXHP-hp)}</b></div><div><small>Điểm</small><b>${S.pts[ME.role]}</b></div></div>
+ <div class="mscore"><div><small>HP</small><b>${`<i>${HEART}</i>`.repeat(hp)}${`<i class="off">${HEART}</i>`.repeat(MAXHP-hp)}</b></div><div><small>Điểm</small><b>${S.pts[ME.role]}</b></div></div>
  <div class="mapps">${MAPPS.map(([k,n])=>`<button class="mapp" data-m="${k}"><span class="mic">${mic(k)}${sub[k].startsWith('Còn')?`<em>${mLeft(k)}</em>`:''}</span><span class="mtx"><b>${n}</b><small>${sub[k]}</small></span></button>`).join('')}</div>`;
  H.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>openApp(b.dataset.m))}
 $('#mpill').onclick=()=>mClose();
-{const _h=hud;hud=function(){_h();if(!ME)return;document.querySelectorAll('.mhud').forEach(e=>e.innerHTML=`<span>❤ ${S.hp[ME.role]}</span><b>${S.pts[ME.role]} điểm</b>`);mHome()}}
+{const _h=hud;hud=function(){_h();if(!ME)return;document.querySelectorAll('.mhud').forEach(e=>e.innerHTML=`<span>${HEART} ${S.hp[ME.role]}</span><b>${S.pts[ME.role]} điểm</b>`);mHome()}}
 {const _o=openApp;openApp=function(id){const w=_o(id);if(!w.querySelector('.mhud')){const t=w.querySelector('.wt');const ic=t.querySelector('.ttl svg');if(ic)ic.outerHTML=mic(id);t.insertAdjacentHTML('afterbegin','<button class="mback" title="Quay lại">‹</button>');t.insertAdjacentHTML('beforeend','<div class="mhud"></div>');t.querySelector('.mback').onclick=e=>{e.stopPropagation();mClose()}}hud();return w}}
 {const _t=tbUpdate;tbUpdate=function(a){_t(a);const open=Object.keys(WINS).filter(k=>!WINS[k].classList.contains('hidden')).sort((x,y)=>WINS[y].style.zIndex-WINS[x].style.zIndex)[0];document.body.classList.toggle('mopen',!!open);if(!open)mHome()}}
 // Đồng hồ trên màn hình chính

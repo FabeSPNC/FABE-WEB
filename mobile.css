@@ -1,6 +1,6 @@
 /* ================= GIAO DIỆN RIÊNG CHO ĐIỆN THOẠI ================= */
 #mhome,#mpill,.mback,.mhud{display:none}
-body.m .rad input{-webkit-appearance:auto;appearance:auto;width:20px;height:20px;flex:none;accent-color:#5b3fd6}
+.rad input{-webkit-appearance:auto;appearance:auto;width:20px;height:20px;flex:none;accent-color:#5b3fd6}
 body.m{--sb:env(safe-area-inset-bottom,0px);--bot:26px;--ml:#e4def8}
 body.m .icons,body.m .tb,body.m #start,body.m .wc,body.m .fbtop,body.m .gtabs{display:none!important}
 body.m input,body.m textarea,body.m select{font-size:16px!important}
@@ -158,3 +158,4 @@ body.m .mhi b,body.m .mscore b,body.m .gagain{white-space:nowrap}
 @media (max-height:480px){body.m #mhome{padding-top:20px}body.m .mclock{display:none}body.m .mscore{margin-top:0;margin-bottom:22px}body.m .mhi{margin-top:auto}
 body.m #login .time{font-size:52px!important}body.m #login .date{margin:4px 0 20px}body.m .accs{grid-template-columns:repeat(3,1fr);max-width:680px}body.m .acc{column-gap:10px;padding:12px}body.m .acc .pic{width:44px;height:44px;font-size:17px}body.m .acc b{font-size:16px}body.m .lhelp{margin-top:20px}
 body.m .chring{display:none}body.m .chcallbtn{margin-top:14px}body.m .chpanel{max-height:70%}}
+.mscore i .hrt{display:inline-block}.mscore i.off .hrt{fill:#ddd8ee}

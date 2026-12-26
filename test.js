@@ -1,5 +1,5 @@
 // ================= TÀI KHOẢN ADMIN KIỂM THỬ =================
-// Dành cho giáo viên/nhóm làm web kiểm tra nội dung: mở sẵn đáp án, không mất máu,
+// Dành cho giáo viên/nhóm làm web kiểm tra nội dung: mở sẵn đáp án, không mất HP,
 // và khi đăng xuất thì mọi thao tác trong lúc kiểm thử được xóa, không ảnh hưởng tài khoản thật.
 const TEST_PASS='Abcd@123';
 USERS.test={role:'admin',test:true,name:'Admin',ini:'AD',col:'#1b1340'};
@@ -13,7 +13,7 @@ function testLogin(){const m=document.createElement('div');m.className='tlogin';
  f.onsubmit=e=>{e.preventDefault();if(i.value!==TEST_PASS){er.textContent='Sai mật khẩu.';i.select();return}m.remove();
   TSNAP={s:localStorage.getItem('fabe_v2'),c:localStorage.getItem(CKEY)};S=freshState();CBEST={};
   document.body.classList.add('testmode');login('test');FV='group';GT='pend';setTimeout(()=>{openApp('fabe');drawFabe()},50)}}
-// không mất máu khi sai
+// không mất HP khi sai
 {const _sc=score;score=function(r){if(ME&&ME.test){if(r)S.pts.admin+=PTS;save();hud();return}_sc(r)}}
 // hiện đáp án trên mọi bài có đáp án
 {const _df=drawFabe;drawFabe=function(){_df();if(!ME||!ME.test||!FB)return;

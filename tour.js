@@ -12,14 +12,14 @@ const TOURS={
  admin:[
   {s:ICO('fabe'),t:'1. Mở Fabe',x:'Vào mục <b>Bài viết chờ duyệt</b> để xem các bài cần duyệt.'},
   {s:ICO('browser'),t:'2. Kiểm tra',x:'Chưa chắc thật hay giả? Bấm <b>Kiểm tra trên báo</b> để so với bài gốc.'},
-  {s:'#tbhud,#mhome .mscore',t:'3. Điểm và máu',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> <b style="color:#d93025">❤</b>. Hết 5 <b style="color:#d93025">❤</b> thì điểm về 0 và chơi lại.</li></ul>'},
+  {s:'#tbhud,#mhome .mscore',t:'3. Điểm và HP',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> '+HEART+'. Hết 5 '+HEART+' thì điểm về 0 và chơi lại.</li></ul>'},
   {t:'Bắt đầu thôi',x:'Bài thật thì <b>Phê duyệt</b>. Bài lừa đảo thì <b>Từ chối</b>.',last:'Mở Fabe',go:()=>openApp('fabe')}
  ],
  student:[
   {s:ICO('fabe'),t:'1. Mở Fabe',x:'Lướt <b>Bảng tin</b>. Mỗi bài chọn <b>Đáng tin</b> hoặc <b>Báo cáo</b>.'},
   {s:ICO('browser'),t:'2. Kiểm tra',x:'Chưa chắc? Bấm <b>Kiểm tra trên báo</b> để so với bài gốc.'},
   {s:ICO('chat'),t:'3. Tin nhắn',x:'Luyện trả lời khi <b>người lạ</b> nhắn tin hoặc gọi điện.'},
-  {s:'#tbhud,#mhome .mscore',t:'4. Điểm và máu',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> <b style="color:#d93025">❤</b>. Hết 5 <b style="color:#d93025">❤</b> thì điểm về 0 và chơi lại.</li></ul>',last:'Mở Fabe',go:()=>openApp('fabe'),alt:['Mở Tin nhắn',()=>openApp('chat')]}
+  {s:'#tbhud,#mhome .mscore',t:'4. Điểm và HP',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> '+HEART+'. Hết 5 '+HEART+' thì điểm về 0 và chơi lại.</li></ul>',last:'Mở Fabe',go:()=>openApp('fabe'),alt:['Mở Tin nhắn',()=>openApp('chat')]}
  ]
 };
 

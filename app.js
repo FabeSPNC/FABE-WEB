@@ -7,6 +7,8 @@ let S=freshState();
 try{const s=JSON.parse(localStorage.getItem('fabe_v2'));if(s)S=Object.assign(freshState(),s)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let ME=null; // {role:'admin'|'student', name, ini, col}
+// Trái tim vẽ bằng SVG để máy nào cũng giống nhau (ký tự ❤ bị iPhone đổi thành emoji)
+const HEART='<svg class="hrt" viewBox="0 0 24 24" aria-label="HP"><path d="M12 21.4S2 14.6 2 8.3C2 5 4.5 2.8 7.2 2.8c2.1 0 3.9 1.2 4.8 3.2.9-2 2.7-3.2 4.8-3.2C19.5 2.8 22 5 22 8.3 22 14.6 12 21.4 12 21.4z"/></svg>';
 const USERS={admin:{role:'admin',name:'Quản trị viên',ini:'QT',col:'#0866ff'},student:{role:'student',name:'Học sinh',ini:'HS',col:'#f5533d'}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -98,7 +100,7 @@ function drawFabe(){if(!FB)return;const n=allPending().length,nr=S.reports.filte
   C.querySelector('[data-fqx]').onclick=()=>{FQ='';FB.querySelector('#fsq').value='';drawFabe()};C.querySelector('[data-fqw]').onclick=()=>{openApp('browser');brGo('search:'+FQ)};
   const pg=C.querySelector('[data-fqp]');if(pg)pg.onclick=()=>{FQ='';FB.querySelector('#fsq').value='';FV='group';GT='pend';drawFabe()};
   C.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{FQ='';FB.querySelector('#fsq').value='';FV=b.dataset.mv;GT=b.dataset.mt;drawFabe()});bindPosts(C);return}
- if(FV==='feed'){C.innerHTML=mt+`<div class="col">${GT==='sres'?sresHTML():(ME.role==='student'?'<div class="task"><h4>Nhiệm vụ</h4><p>Bảng tin có cả tin thật lẫn tin lừa đảo. Đọc từng bài, kiểm tra trên báo nếu chưa chắc, rồi chọn <i>Đáng tin</i> hoặc <i>Báo cáo</i>.</p><small>Đúng +'+PTS+' điểm · Sai mất 1 ❤</small></div>':'')+composer()+(ME.role==='student'?studentFeed():groupPosts()).map(postHTML).join('')}</div>`}
+ if(FV==='feed'){C.innerHTML=mt+`<div class="col">${GT==='sres'?sresHTML():(ME.role==='student'?'<div class="task"><h4>Nhiệm vụ</h4><p>Bảng tin có cả tin thật lẫn tin lừa đảo. Đọc từng bài, kiểm tra trên báo nếu chưa chắc, rồi chọn <i>Đáng tin</i> hoặc <i>Báo cáo</i>.</p><small>Đúng +'+PTS+' điểm · Sai mất 1 '+HEART+'</small></div>':'')+composer()+(ME.role==='student'?studentFeed():groupPosts()).map(postHTML).join('')}</div>`}
  else{C.innerHTML=mt+groupHead(n)+`<div class="col">${GT==='pend'?pendingHTML():GT==='res'?resultsHTML():GT==='rep'?reportsHTML():composer()+groupPosts().map(postHTML).join('')}</div>`;
   C.querySelectorAll('.gtabs button').forEach(b=>b.onclick=()=>{GT=b.dataset.t;drawFabe()});}
  C.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(b.dataset.mv==='guide')return openApp('guide');FQ='';FV=b.dataset.mv;GT=b.dataset.mt;drawFabe()});
@@ -127,7 +129,7 @@ function postHTML(p){const liked=S.likes[p.id];const lk=(p.likes||Math.floor(3+(
  <div class="cmts">${cs.map(c=>`<div class="cm">${av(c.a.split(' ').map(x=>x[0]).slice(-2).join(''),'#8a8d91',32)}<div class="bub"><b>${esc(c.a)}</b>${esc(c.t)}</div></div>`).join('')}
  <div class="cin">${av(ME.ini,ME.col,32)}<input placeholder="Viết bình luận..." data-cin="${p.id}"></div></div></div>`}
 function pendingHTML(){const list=allPending();
- let h=`<div class="task"><h4>Nhiệm vụ</h4><p>Đọc từng bài đang chờ. So ngày đăng và nội dung với báo, rồi <i>Phê duyệt</i> bài thật hoặc <i>Từ chối</i> bài lừa đảo.</p><small>Đúng +${PTS} điểm · Sai mất 1 ❤</small></div>
+ let h=`<div class="task"><h4>Nhiệm vụ</h4><p>Đọc từng bài đang chờ. So ngày đăng và nội dung với báo, rồi <i>Phê duyệt</i> bài thật hoặc <i>Từ chối</i> bài lừa đảo.</p><small>Đúng +${PTS} điểm · Sai mất 1 ${HEART}</small></div>
  <div class="phead"><h2>Bài viết chờ duyệt · ${list.length}</h2></div>`;
  if(!list.length)h+=`<div class="card empty">🎉 Bạn đã duyệt hết bài hôm nay.<br><br><button class="btn pri" data-act="gores">Xem kết quả</button></div>`;
  for(const p of list){h+=`<div class="card post" data-id="${p.id}"><div class="ph">${av(p.ini,p.col,40)}<div><b>${esc(p.author)}</b><small>Gửi ${p.time.length<=5?'hôm nay lúc '+p.time:p.time} · Đang chờ duyệt</small></div></div><div class="tx">${esc(p.text)}</div>${imgHTML(p.img)}
@@ -155,7 +157,7 @@ function bindPosts(C){
 let LASTMOC=null;
 function mocHTML(id,right){const go=LASTMOC===id;if(go)setTimeout(()=>{if(LASTMOC===id)LASTMOC=null},50);return `<div class="moc ${right?'ok':'bad'}${go?' go':''}"><div><span>${right?'THÀNH CÔNG':'THẤT BẠI'}</span></div></div>`}
 function fbkHTML(p,right,lead,extra){const s=SOURCES[p.src];
- return mocHTML(p.id,right)+`<div class="fbk ${right?'ok':'bad'}"><div class="fh"><span class="pill">${right?'Đúng':'Chưa đúng'}</span><span class="pts">${right?'+'+PTS+' điểm':'−1 ❤'}</span></div>
+ return mocHTML(p.id,right)+`<div class="fbk ${right?'ok':'bad'}"><div class="fh"><span class="pill">${right?'Đúng':'Chưa đúng'}</span><span class="pts">${right?'+'+PTS+' điểm':'−1 '+HEART}</span></div>
  <b class="lead">${lead}</b><p>${esc(SHORT[p.id]||p.why)}</p><div class="src">Nguồn: ${esc(s.outlet.split(' (')[0])}, ${esc(s.date.split(' ')[0])} · <a href="${s.url}" target="_blank" rel="noopener">Xem bài gốc</a></div>${extra||''}</div>`}
 function decide(card,id,a){S.decided[id]=a;LASTMOC=id;if(a==='ok')S.approved.push(id);save();
  const p=PENDING.find(x=>x.id===id);
@@ -175,14 +177,14 @@ function compose(){const m=document.createElement('div');m.className='modal';m.i
   toast(ME.role==='admin'?'Đã đăng bài viết.':'Bài viết của bạn đang chờ quản trị viên phê duyệt.');drawFabe()};}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;(FB||document.body).querySelector('.fb')?.appendChild(d);setTimeout(()=>d.remove(),3000)}
 
-// ================= MÁU & ĐIỂM =================
+// ================= HP & ĐIỂM =================
 function hud(){if(!ME)return;const hp=S.hp[ME.role],pts=S.pts[ME.role],pc=hp/MAXHP*100,col=hp>=3?'#2ecc71':hp==2?'#f39c12':'#e74c3c';
- const bar=`<div class="hpw" title="Máu: ${hp}/${MAXHP}"><span class="hpi">❤</span><div class="hpbar"><div style="width:${pc}%;background:${col}"></div></div><span class="hpn">${hp}/${MAXHP}</span></div><b class="ptn" title="Điểm"><small>Điểm</small> ${pts}</b>`;
+ const bar=`<div class="hpw" title="HP: ${hp}/${MAXHP}"><span class="hpi">${HEART}</span><div class="hpbar"><div style="width:${pc}%;background:${col}"></div></div><span class="hpn">${hp}/${MAXHP}</span></div><b class="ptn" title="Điểm"><small>Điểm</small> ${pts}</b>`;
  document.querySelectorAll('#hud,#tbhud').forEach(h=>h.innerHTML=bar)}
 function score(right){if(right)S.pts[ME.role]+=PTS;else S.hp[ME.role]=Math.max(0,S.hp[ME.role]-1);save();hud();
  document.querySelectorAll('#hud,#tbhud').forEach(h=>{h.classList.remove('pop','hit');void h.offsetWidth;h.classList.add(right?'pop':'hit')})}
 function checkOver(){if(S.hp[ME.role]>0)return false;const lost=S.pts[ME.role];S.pts[ME.role]=0;S.hp[ME.role]=MAXHP;save();hud();const m=document.createElement('div');m.className='modal';
- m.innerHTML=`<div class="mbox" style="text-align:center;padding:28px 20px"><div style="font-size:54px">💔</div><h2 style="margin:8px 0">Hết máu rồi!</h2><p style="color:#65676b">Bạn đã quyết định sai ${MAXHP} lần nên mất toàn bộ <b>${lost} điểm</b> đã tích lũy.</p><p style="color:#65676b;margin-top:6px">Máu đã được hồi đầy, bạn tiếp tục làm các bài còn lại nhé. Nhớ tra cứu trên báo uy tín trước khi quyết định!</p><button class="btn pri" style="margin-top:16px">Tiếp tục</button></div>`;
+ m.innerHTML=`<div class="mbox" style="text-align:center;padding:28px 20px"><div style="font-size:54px">💔</div><h2 style="margin:8px 0">Hết HP rồi!</h2><p style="color:#65676b">Bạn đã quyết định sai ${MAXHP} lần nên mất toàn bộ <b>${lost} điểm</b> đã tích lũy.</p><p style="color:#65676b;margin-top:6px">HP đã được hồi đầy, bạn tiếp tục làm các bài còn lại nhé. Nhớ tra cứu trên báo uy tín trước khi quyết định!</p><button class="btn pri" style="margin-top:16px">Tiếp tục</button></div>`;
  FB.querySelector('.fb').appendChild(m);m.querySelector('button').onclick=()=>{m.remove();drawFabe()};return true}
 function resetRole(){const r=ME.role;S.hp[r]=MAXHP;S.pts[r]=0;if(r==='admin'){S.decided={};S.approved=[];S.hidden=[]}else{S.sdec={}}save()}
 function sfbk(p){if(ME.role!=='student'||!p.feed||!S.sdec[p.id])return '';const d=S.sdec[p.id],right=(d==='rep')===(p.verdict==='scam');
@@ -283,7 +285,7 @@ function renderGuide(el){el.innerHTML=`<div class="guide">
 <h2>Hướng dẫn</h2>
 <h3>Quản trị viên</h3><p>Vào Fabe, mở <i>Bài viết chờ duyệt</i>. Bài nào thật thì duyệt, bài lừa đảo thì từ chối. Chưa chắc thì bấm <i>Kiểm tra trên báo</i>.</p>
 <h3>Học sinh</h3><p>Lướt Bảng tin, chọn <i>Đáng tin</i> hoặc <i>Báo cáo</i> cho từng bài. Vào <i>Tin nhắn</i> để luyện trả lời người lạ.</p>
-<h3>Điểm và máu</h3><p>${MOBILE?'Điểm và máu hiện ở màn hình chính và góc trên bên phải mỗi ứng dụng.':'Điểm hiện ở góc trái thanh dưới cùng.'}</p><ul><li>Đánh giá đúng 1 bài: +10 điểm</li><li>Tin nhắn: trả lời an toàn được 5 đến 15 điểm. Chơi lại chỉ được cộng thêm khi lần sau làm tốt hơn.</li><li>Đánh giá sai: mất 1 ❤. Hết 5 ❤ thì điểm về 0, máu đầy lại và chơi lại.</li></ul>
+<h3>Điểm và HP</h3><p>${MOBILE?'Điểm và HP hiện ở màn hình chính và góc trên bên phải mỗi ứng dụng.':'Điểm hiện ở góc trái thanh dưới cùng.'}</p><ul><li>Đánh giá đúng 1 bài: +10 điểm</li><li>Tin nhắn: trả lời an toàn được 5 đến 15 điểm. Chơi lại chỉ được cộng thêm khi lần sau làm tốt hơn.</li><li>Đánh giá sai: mất 1 ${HEART}. Hết 5 ${HEART} thì điểm về 0, HP đầy lại và chơi lại.</li></ul>
 <h3>Dấu hiệu lừa đảo</h3><ul><li>Đòi mã OTP, mật khẩu</li><li>Bắt đóng phí trước để nhận thưởng, học bổng, khoản vay</li><li>Hối thúc: "chỉ còn 2 giờ", "hôm nay là hết"</li><li>Link lạ, không phải đuôi .gov.vn hay .edu.vn</li><li>Việc nhẹ mà lương cao</li></ul>
 <h3>Khi gặp lừa đảo</h3><p>Dừng trả lời, chụp màn hình, chặn và báo cáo, kể với người lớn. Gọi 113 nếu bị đe dọa. Báo tin nhắn rác tới 156 hoặc 5656.</p>
 <p><a href="#" onclick="event.preventDefault();openApp('browser');newTab('fabe://bao-cao')">Mở trang Báo cáo lừa đảo</a></p></div>`}

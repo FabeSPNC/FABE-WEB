@@ -1,0 +1,17 @@
+/* ================= HIỆU ỨNG CHUYỂN CẢNH ================= */
+.win.wout{display:flex!important;pointer-events:none}
+#login.wout{display:flex!important;pointer-events:none;z-index:9999}
+#desk.wout{display:block!important;pointer-events:none}
+#desk{overflow:clip}
+@media (prefers-reduced-motion:no-preference){
+ .modal,.tlogin{animation:mvfade .2s ease-out}
+ .modal .mbox,.tlbox{animation:mvpop .28s cubic-bezier(.2,.9,.3,1.15)}
+ body.m .modal .mbox{animation:mvup .3s cubic-bezier(.2,.8,.2,1)}
+ #start:not(.hidden),.bdrop:not(.hidden){animation:mvrise .22s cubic-bezier(.2,.8,.2,1)}
+ body.m .mapp{transition:transform .15s}body.m .mapp:active{transform:scale(.9)}
+ body.m .acc{transition:transform .15s}body.m .acc:active{transform:scale(.97)}
+}
+@keyframes mvfade{from{opacity:0}}
+@keyframes mvpop{from{opacity:0;scale:.92}}
+@keyframes mvup{from{translate:0 60px;opacity:0}}
+@keyframes mvrise{from{opacity:0;translate:0 14px}}

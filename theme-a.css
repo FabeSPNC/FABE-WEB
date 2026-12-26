@@ -404,3 +404,5 @@ body.m .tbi{flex:0 1 50px;width:auto;min-width:0}
 body.m .tbi svg{width:clamp(24px,7.4vw,30px);height:clamp(24px,7.4vw,30px)}
 @media (max-width:389px){body.m .ptn small{display:none}}
 @media (max-width:1000px){body:not(.m) .tbhud .hpn,body:not(.m) .ptn small{display:none}body:not(.m) .tbhud .hpbar{width:64px}}
+/* trái tim HP */
+.hrt{width:1em;height:1em;fill:#e5344a;vertical-align:-.14em;display:inline-block}
