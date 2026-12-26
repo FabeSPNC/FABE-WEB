@@ -3,7 +3,7 @@
 // Máy nào bật "Giảm chuyển động" trong cài đặt thì không chạy hiệu ứng.
 const MVOFF=matchMedia('(prefers-reduced-motion: reduce)');
 const EASE='cubic-bezier(.2,.8,.2,1)';
-let MVQUIET=false;
+let MVQUIET=false,MVDIR=1; // MVDIR: hướng trượt khi chuyển ứng dụng trên điện thoại
 function mv(el,frames,ms,opt){if(!el||!el.animate||MVOFF.matches)return null;return el.animate(frames,Object.assign({duration:ms,easing:EASE},opt))}
 // Phần tử vừa bị ẩn: giữ lại trên màn hình cho tới khi hiệu ứng chạy xong
 function mvOut(el,frames,ms){if(!el.animate||MVOFF.matches)return;el.classList.add('wout');const a=mv(el,frames,ms,{easing:'ease-in',fill:'forwards'});
@@ -15,7 +15,7 @@ function mvIcon(w){const k=w.dataset.app,i=document.querySelector(MOBILE?`#mhome
  return {transform:`translate(${r.left+r.width/2-q.left-q.width/2}px,${r.top+r.height/2-q.top-q.height/2}px) scale(${Math.max(.08,r.width/q.width)})`,opacity:0,borderRadius:MOBILE?'90px':''}}
 const mvShown=()=>Object.values(WINS).filter(w=>!w.classList.contains('hidden'));
 function winIn(w){if(w._out){w._out();w._out=null}
- if(MOBILE&&mvShown().some(x=>x!==w)){mv(w,[{transform:'translateX(100%)'},{transform:'none'}],320);return}
+ if(MOBILE&&mvShown().some(x=>x!==w)){mv(w,[{transform:`translateX(${MVDIR*100}%)`},{transform:'none'}],320);return}
  const f=mvIcon(w);mv(w,[f,{opacity:1,offset:.45},{transform:'none',opacity:1}],MOBILE?360:280)}
 function winOut(w){w.classList.add('wout');const f=mvIcon(w);w.classList.remove('wout');mvOut(w,[{transform:'none',opacity:1},{opacity:1,offset:.5},f],MOBILE?260:220)}
 new MutationObserver(list=>{if(MVQUIET||MVOFF.matches)return;const out=[],seen=new Set();

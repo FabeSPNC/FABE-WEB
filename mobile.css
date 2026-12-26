@@ -1,7 +1,7 @@
 /* ================= GIAO DIỆN RIÊNG CHO ĐIỆN THOẠI ================= */
-#mhome,#mpill,.mback,.mhud{display:none}
+#mhome,#mnav,.mback,.mhud{display:none}
 .rad input{-webkit-appearance:auto;appearance:auto;width:20px;height:20px;flex:none;accent-color:#5b3fd6}
-body.m{--sb:env(safe-area-inset-bottom,0px);--bot:26px;--ml:#e4def8}
+body.m{--sb:env(safe-area-inset-bottom,0px);--bot:62px;--ml:#e4def8}
 body.m .icons,body.m .tb,body.m #start,body.m .wc,body.m .fbtop,body.m .gtabs{display:none!important}
 body.m input,body.m textarea,body.m select{font-size:16px!important}
 body.m .win{height:calc(100% - var(--bot) - var(--sb))!important}
@@ -50,7 +50,7 @@ body.m .chcall{flex:1;justify-content:center}
 body.m .chq{margin-bottom:2px}
 body.m .chopt{padding:12px 14px;font-size:15px;line-height:1.4}
 /* màn hình chính */
-body.m #mhome{display:flex;flex-direction:column;position:absolute;inset:0;overflow:auto;padding:26px 20px calc(26px + var(--bot) + var(--sb));font-family:var(--g2);color:#1b1340}
+body.m #mhome{display:flex;flex-direction:column;position:absolute;inset:0;overflow:auto;padding:26px 20px calc(48px + var(--sb));font-family:var(--g2);color:#1b1340}
 #mhome button{font-family:var(--g2)}
 .mhi{display:flex;align-items:center;gap:12px}.mhi>div:nth-child(2){flex:1}.mhi small{display:block;font-size:14px}.mhi b{font-size:20px;font-weight:800;line-height:1.2}
 .mhi button{border:0;border-radius:99px;padding:10px 14px;font-weight:700;font-size:14px;background:#fff;color:#1b1340}
@@ -87,8 +87,6 @@ body.m .mhi{order:9;margin-top:auto;background:rgba(255,255,255,.22);border-radi
 body.m .mscore{margin:30px 0 34px}body.m .mscore>div{background:rgba(255,255,255,.94)}
 body.m .mapps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 body.m .mapp{color:#fff;padding:0;display:flex;flex-direction:column;align-items:center;gap:9px}body.m .mic{width:64px;height:64px}body.m .mtx b{font-size:14px;font-weight:600;white-space:nowrap}body.m .mtx small{display:none}
-body.m.mopen #mpill{display:grid;position:absolute;left:0;right:0;bottom:0;height:calc(26px + var(--sb));place-items:start center;padding:10px 0 0;border:0;background:#fff;z-index:30}
-#mpill i{width:136px;height:5px;border-radius:9px;background:#1b1340}
 body.m .card{box-shadow:0 0 0 1px var(--ml)!important;border:0!important;margin-bottom:14px}
 body.m .btn,body.m .mtabs button{border:1px solid var(--ml)!important}body.m .btn{padding:13px 10px}
 body.m .pact .btn:not(.chk){border-color:transparent!important}
@@ -159,3 +157,13 @@ body.m .mhi b,body.m .mscore b,body.m .gagain{white-space:nowrap}
 body.m #login .time{font-size:52px!important}body.m #login .date{margin:4px 0 20px}body.m .accs{grid-template-columns:repeat(3,1fr);max-width:680px}body.m .acc{column-gap:10px;padding:12px}body.m .acc .pic{width:44px;height:44px;font-size:17px}body.m .acc b{font-size:16px}body.m .lhelp{margin-top:20px}
 body.m .chring{display:none}body.m .chcallbtn{margin-top:14px}body.m .chpanel{max-height:70%}}
 .mscore i .hrt{display:inline-block}.mscore i.off .hrt{fill:#ddd8ee}
+/* thanh ứng dụng ở dưới */
+body.m.mopen #mnav{display:grid;grid-template-columns:repeat(5,1fr);position:absolute;left:0;right:0;bottom:0;height:calc(var(--bot) + var(--sb));padding-bottom:var(--sb);background:#fff;border-top:1px solid var(--ml);z-index:9000}
+#mnav button{min-width:0;border:0;background:none;padding:0;color:#625b85;display:grid;justify-items:center;align-content:center;gap:4px;font:600 11px var(--g2);white-space:nowrap}
+#mnav button.on{color:#5b3fd6;font-weight:800}
+#mnav svg{display:block;width:26px;height:26px}
+#mnav [data-n=home] svg{box-sizing:border-box;width:50px;height:50px;padding:12px;margin-top:-24px;border-radius:50%;background:#5b3fd6;fill:#fff;box-shadow:0 0 0 5px #fff,0 6px 14px rgba(91,63,214,.35)}
+/* chừa chỗ để nút nhà không che nội dung cuối trang */
+body.m .chpanel{padding-bottom:32px}body.m .chend{padding-bottom:36px}body.m .col,body.m .chhome{padding-bottom:44px}body.m .brpage,body.m .modal .mbox{padding-bottom:36px}
+@media (max-width:349px){#mnav button{font-size:10px}}
+@media (max-height:480px){body.m{--bot:46px}#mnav span{display:none}#mnav [data-n=home] svg{width:42px;height:42px;padding:9px;margin-top:-10px}}
