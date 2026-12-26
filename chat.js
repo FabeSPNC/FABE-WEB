@@ -35,7 +35,7 @@ function chatStart(id){const c=CHATS.find(x=>x.id===id);if(!c||!CB)return;const 
  const now=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
  CB.innerHTML=`<div class="ch"><div class="chroom">
   <div class="chhead" style="--cc:${c.col}"><button class="chback" title="Danh sách">‹</button><div class="chav"><svg class="anon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#c9c3e6"/><circle cx="24" cy="19" r="8.5" fill="#6a6490"/><path d="M8.5 40.5c2.6-7.6 8.6-11.5 15.5-11.5s12.9 3.9 15.5 11.5A23.9 23.9 0 0 1 24 48a23.9 23.9 0 0 1-15.5-7.5z" fill="#6a6490"/><text x="24" y="23.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#c9c3e6">?</text></svg><i></i></div><div class="chwho"><b>${esc(c.name)}</b><small id="chsub">${c.sub?esc(c.sub):c.mode==='text'?'Người lạ · không có bạn chung':MODE[c.mode]+' · số lạ'}</small></div>
-   <button class="chblock" id="chblock" title="Chặn và báo cáo">🚫 Chặn &amp; báo cáo</button></div>
+   <button class="chblock" id="chblock" title="Chặn và báo cáo">🚫 Chặn<span class="chbl"> &amp; báo cáo</span></button></div>
   <div class="chbar"><div class="chlight" id="chlight"><i></i><i></i><i></i></div>🛡️<div class="chmeter"><div id="chfill"></div></div><span id="chpct">An toàn 100%</span><span class="chdelta" id="chdelta"></span></div>
   <div class="chbody"><div class="chlog" id="chlog"><div class="chday">Hôm nay · ${now}</div></div><div class="chpanel" id="chpanel"></div></div>
   <div class="chstamp" id="chstamp"></div></div></div>`;

@@ -283,7 +283,7 @@ function renderGuide(el){el.innerHTML=`<div class="guide">
 <h2>Hướng dẫn</h2>
 <h3>Quản trị viên</h3><p>Vào Fabe, mở <i>Bài viết chờ duyệt</i>. Bài nào thật thì duyệt, bài lừa đảo thì từ chối. Chưa chắc thì bấm <i>Kiểm tra trên báo</i>.</p>
 <h3>Học sinh</h3><p>Lướt Bảng tin, chọn <i>Đáng tin</i> hoặc <i>Báo cáo</i> cho từng bài. Vào <i>Tin nhắn</i> để luyện trả lời người lạ.</p>
-<h3>Điểm và máu</h3><p>Điểm hiện ở góc trái thanh dưới cùng.</p><ul><li>Đánh giá đúng 1 bài: +10 điểm</li><li>Tin nhắn: trả lời an toàn được 5 đến 15 điểm. Chơi lại chỉ được cộng thêm khi lần sau làm tốt hơn.</li><li>Đánh giá sai: mất 1 ❤. Hết 5 ❤ thì điểm về 0, máu đầy lại và chơi lại.</li></ul>
+<h3>Điểm và máu</h3><p>${MOBILE?'Điểm và máu hiện ở màn hình chính và góc trên bên phải mỗi ứng dụng.':'Điểm hiện ở góc trái thanh dưới cùng.'}</p><ul><li>Đánh giá đúng 1 bài: +10 điểm</li><li>Tin nhắn: trả lời an toàn được 5 đến 15 điểm. Chơi lại chỉ được cộng thêm khi lần sau làm tốt hơn.</li><li>Đánh giá sai: mất 1 ❤. Hết 5 ❤ thì điểm về 0, máu đầy lại và chơi lại.</li></ul>
 <h3>Dấu hiệu lừa đảo</h3><ul><li>Đòi mã OTP, mật khẩu</li><li>Bắt đóng phí trước để nhận thưởng, học bổng, khoản vay</li><li>Hối thúc: "chỉ còn 2 giờ", "hôm nay là hết"</li><li>Link lạ, không phải đuôi .gov.vn hay .edu.vn</li><li>Việc nhẹ mà lương cao</li></ul>
 <h3>Khi gặp lừa đảo</h3><p>Dừng trả lời, chụp màn hình, chặn và báo cáo, kể với người lớn. Gọi 113 nếu bị đe dọa. Báo tin nhắn rác tới 156 hoặc 5656.</p>
 <p><a href="#" onclick="event.preventDefault();openApp('browser');newTab('fabe://bao-cao')">Mở trang Báo cáo lừa đảo</a></p></div>`}

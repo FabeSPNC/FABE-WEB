@@ -2,7 +2,7 @@
 const TKEY='fabe_tour_v1';
 let TSEEN={};try{TSEEN=JSON.parse(localStorage.getItem(TKEY))||{}}catch(e){}
 const tsave=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TSEEN))}catch(e){}};
-const ICO=a=>`.icons .dico[onclick*="'${a}'"]`;
+const ICO=a=>`.icons .dico[onclick*="'${a}'"],#mhome .mapp[data-m="${a}"]`;
 
 const TOURS={
  login:[
@@ -12,14 +12,14 @@ const TOURS={
  admin:[
   {s:ICO('fabe'),t:'1. Mở Fabe',x:'Vào mục <b>Bài viết chờ duyệt</b> để xem các bài cần duyệt.'},
   {s:ICO('browser'),t:'2. Kiểm tra',x:'Chưa chắc thật hay giả? Bấm <b>Kiểm tra trên báo</b> để so với bài gốc.'},
-  {s:'#tbhud',t:'3. Điểm và máu',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> <b style="color:#d93025">❤</b>. Hết 5 <b style="color:#d93025">❤</b> thì điểm về 0 và chơi lại.</li></ul>'},
+  {s:'#tbhud,#mhome .mscore',t:'3. Điểm và máu',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> <b style="color:#d93025">❤</b>. Hết 5 <b style="color:#d93025">❤</b> thì điểm về 0 và chơi lại.</li></ul>'},
   {t:'Bắt đầu thôi',x:'Bài thật thì <b>Phê duyệt</b>. Bài lừa đảo thì <b>Từ chối</b>.',last:'Mở Fabe',go:()=>openApp('fabe')}
  ],
  student:[
   {s:ICO('fabe'),t:'1. Mở Fabe',x:'Lướt <b>Bảng tin</b>. Mỗi bài chọn <b>Đáng tin</b> hoặc <b>Báo cáo</b>.'},
   {s:ICO('browser'),t:'2. Kiểm tra',x:'Chưa chắc? Bấm <b>Kiểm tra trên báo</b> để so với bài gốc.'},
   {s:ICO('chat'),t:'3. Tin nhắn',x:'Luyện trả lời khi <b>người lạ</b> nhắn tin hoặc gọi điện.'},
-  {s:'#tbhud',t:'4. Điểm và máu',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> <b style="color:#d93025">❤</b>. Hết 5 <b style="color:#d93025">❤</b> thì điểm về 0 và chơi lại.</li></ul>',last:'Mở Fabe',go:()=>openApp('fabe'),alt:['Mở Tin nhắn',()=>openApp('chat')]}
+  {s:'#tbhud,#mhome .mscore',t:'4. Điểm và máu',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> <b style="color:#d93025">❤</b>. Hết 5 <b style="color:#d93025">❤</b> thì điểm về 0 và chơi lại.</li></ul>',last:'Mở Fabe',go:()=>openApp('fabe'),alt:['Mở Tin nhắn',()=>openApp('chat')]}
  ]
 };
 
@@ -33,7 +33,7 @@ function tourStart(name){tourClose();const steps=TOURS[name];if(!steps)return;
  let i=0;const draw=()=>{const st=steps[i],box=TOV.querySelector('.tbox'),sp=TOV.querySelector('.tspot');
   const el=st.s&&[...document.querySelectorAll(st.s)].find(e=>e.offsetParent!==null);
   box.innerHTML=`<div class="tstep">${steps.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}<span>${i+1}/${steps.length}</span></div>
-   <h3>${st.t}</h3><div class="tx">${st.x}</div>
+   <h3>${st.t}</h3><div class="tx">${MOBILE?st.x.replace('máy tính giả lập','điện thoại giả lập'):st.x}</div>
    ${name!=='login'?`<label class="tno"><input type="checkbox" ${TSEEN['no_'+name]?'checked':''}> Không hiện lại khi đăng nhập</label>`:''}<div class="tbtn"><button class="tskip">${i===steps.length-1?'Đóng':'Bỏ qua'}</button><span></span>${i?'<button class="tprev">‹ Trước</button>':''}${st.alt?`<button class="tnext sec" data-alt>${st.alt[0]}</button>`:''}<button class="tnext">${st.last||'Tiếp ›'}</button></div>`;
   if(el){const r=el.getBoundingClientRect(),p=8;Object.assign(sp.style,{display:'block',left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});TOV.classList.remove('dim')}
   else{sp.style.display='none';TOV.classList.add('dim')}
@@ -58,6 +58,6 @@ addEventListener('keydown',e=>{if(!TOV)return;if(e.key==='Escape')TOV.querySelec
 {const _login=login;login=function(role){tourClose();_login(role);if(!TSEEN['no_'+role])setTimeout(()=>tourStart(role),350)}}
 function tourAgain(){tourStart(ME?ME.role:'login')}
 // Thêm nút xem lại trong ứng dụng Hướng dẫn
-{const _rg=renderGuide;renderGuide=function(el){_rg(el);const d=el.firstElementChild;d.insertAdjacentHTML('afterbegin','<button class="btn pri" style="float:right;margin-left:12px;background:#0866ff;color:#fff" onclick="tourAgain()">▶ Xem lại các bước hướng dẫn</button>')};APPS.guide.render=renderGuide}
+{const _rg=renderGuide;renderGuide=function(el){_rg(el);const d=el.firstElementChild;d.insertAdjacentHTML('afterbegin','<button class="btn pri gagain" style="float:right;margin-left:12px;background:#0866ff;color:#fff" onclick="tourAgain()">▶ Xem lại các bước hướng dẫn</button>')};APPS.guide.render=renderGuide}
 // Lần đầu mở web
 if(!TSEEN.login)setTimeout(()=>tourStart('login'),400);
